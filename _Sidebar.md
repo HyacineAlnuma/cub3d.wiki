@@ -1,4 +1,4 @@
-# CUB3D
+
 * [Home][home]
 * [Text][text]
 
