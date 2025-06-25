@@ -119,7 +119,9 @@ wchar_t text[] = L"»#«This text will break at exact character count";
 draw_text(text, properties, img_data);
 ```
 
-## Error Handling
+<br>
+
+# Error Handling
 
 - Invalid directive characters break the directive
 - Unclosed directives will continue until it encounter an invalid directive
