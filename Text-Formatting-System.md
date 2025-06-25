@@ -1,10 +1,6 @@
-# Text Formatting System
-
-## Overview
+# Overview
 
 This text formatting system provides a printf-like directive syntax for rendering styled text with custom fonts, colors, and formatting options. The system uses special directive markers to control text appearance and behavior within the `draw_text` function.
-
-## Function Signature
 
 ```c
 void draw_text(wchar_t *glyphs, t_text_properties prop, t_img_data *img);
@@ -14,61 +10,79 @@ void draw_text(wchar_t *glyphs, t_text_properties prop, t_img_data *img);
 
 Directives are enclosed between `»` (start marker) and `«` (end marker). The general format is:
 
-```
-»directive«text content
-```
-
-**Example:**
-```
-»3u«Hello »h«world, »y«My »t«name »s1«is cub3d»4« this »b«is my glyph »a«f»b«e»c«a»d«t«e»u«f«r»g«e»h«! Amazing »9v«☻
+```c
+"»directive« Hi !"
 ```
 
-## Directive Categories
+*Example:*
+```c
+"»3u«Hello »h«world, »y«My »t«name »s1«is cub3d»4« this »b«is my glyph »a«f»b«e»c«a»d«t«e»u«f«r»g«e»h«! Amazing »9v«☻"
+```
 
-### Font Size Directives (1-9)
+# Directive Categories
 
-Control the font size of the text. Numbers 1-9 represent different font sizes, where:
-- `1` = Smallest font size
-- `9` = Largest font size
+## 📏 Font Size Directives (1-9)
+<table>
+<thead>
+<tr>
+<th>Directive</th>
+<th>Size</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>»1«</code></td>
+<td>Smallest</td>
+<td><code>»1«Tiny text</code></td>
+<td><small>Tiny text</small></td>
+</tr>
+<tr>
+<td><code>»4«</code></td>
+<td>Medium</td>
+<td><code>»4«Normal text</code></td>
+<td>Normal text</td>
+</tr>
+<tr>
+<td><code>»9«</code></td>
+<td>Largest</td>
+<td><code>»9«Big text</code></td>
+<td><h2>Big text</h2></td>
+</tr>
+</tbody>
+</table>
 
-**Syntax:** `»[1-9]«`
+**Usage Examples:**
+- `»9«C»7«apital letters are important`
+- `»2«I'm scared.... »9«AHHHHHHHH`
 
-**Examples:**
-- `»1«Small text`
-- `»4«Medium text`
-- `»9«Large text`
-- `»4«H»3«ello, world` (Mixed font sizes)
+<br>
 
-### Color Directives (a-z)
+## 🌈 Color Directives (a-z)
 
 Lowercase letters from `a` to `z` represent predefined colors defined in `glyphs.h`.
 
 **Syntax:** `»[a-z]«`
 
-**Color Examples:**
-- `»a«` = WHITE (BLANC)
-- `»c«` = RED (ROUGE)
-- `»b«` = [Color defined in glyphs.h]
-- `»h«` = [Color defined in glyphs.h]
-- `»y«` = [Color defined in glyphs.h]
+| Code | Color | Usage |
+|------|-------|-------|
+| `»a«` | <span style="color: white; background: black; padding: 2px 8px;">WHITE</span> | `»a«White text` |
+| `»c«` | <span style="color: red; padding: 2px 8px;">RED</span> | `»c«Red text` |
+| `»b«` | <span style="color: blue; padding: 2px 8px;">BLUE</span> | `»b«Blue text` |
+| `»h«` | <span style="color: gray; padding: 2px 8px;">GRAY</span> | `»h«Gray text` |
+| `»y«` | <span style="color: yellow; background: black; padding: 2px 8px;">YELLOW</span> | `»y«Yellow text` |
 
 **Usage Examples:**
-- `»a«White text`
+- `»a«TE»j«XT`
 - `»c«Red text`
-- `»a«f»b«e»c«a»d«t«e»u«f«r»g«e»h«` (Rainbow effect)
+- `»a«f»b«e»c«a»d«t«e»u«f«r»g«e»h«` (Colorful effect)
 
-### Special Formatting Directives
+<br>
 
-#### Uppercase Modifier (`u`)
-Forces the following text to be rendered in uppercase.
+## ✨ Special Formatting Directives
 
-**Syntax:** `»u«` or combined with font size `»[1-9]u«`
-
-**Examples:**
-- `»u«hello` → renders as "HELLO"
-- `»3u«Hello` → renders as "HELLO" in font size 3
-
-#### True Break Modifier (`#`)
+### True Break Modifier (`#`)
 Activates true break mode, which forces line breaks based on the character count defined in `t_text_properties`, regardless of word boundaries.
 
 **Syntax:** `»#«`
@@ -77,12 +91,9 @@ Activates true break mode, which forces line breaks based on the character count
 - **Normal mode:** Line breaks occur only at `\n` characters or after complete words
 - **True break mode:** Line breaks occur at the specified character count, even in the middle of words
 
-### Special Characters
+<br>
 
-The system supports special characters and Unicode symbols:
-- `»9v«☻` = Smiley face in large font
-
-## Usage Examples
+# Usage Examples
 
 ### Basic Text with Mixed Formatting
 ```c
@@ -108,55 +119,7 @@ wchar_t text[] = L"»#«This text will break at exact character count";
 draw_text(text, properties, img_data);
 ```
 
-## Implementation Notes
-
-### Color Definitions
-All color codes (a-z) must be defined in `glyphs.h` with their corresponding color values:
-```c
-// Example definitions in glyphs.h
-#define COLOR_A 0xFFFFFF  // WHITE (BLANC)
-#define COLOR_C 0xFF0000  // RED (ROUGE)
-// ... other color definitions
-```
-
-### Text Properties Structure
-The `t_text_properties` structure should contain:
-- Character count limit for true break mode
-- Default font size
-- Default color
-- Line spacing settings
-- Other rendering parameters
-
-### Performance Considerations
-- Directive parsing occurs during text rendering
-- Consider caching parsed directives for frequently used text
-- Unicode support requires proper wchar_t handling
-
-## Advanced Usage
-
-### Combining Directives
-Multiple directives can be combined for complex formatting:
-```c
-L"»3u«»a«TITLE»4«»b« - Subtitle»1«»c« (small red note)"
-```
-
-### Nested Formatting
-Directives can be nested or sequenced for fine-grained control:
-```c
-L"»9«Big »5«medium »1«tiny»5« medium »9«big again"
-```
-
 ## Error Handling
 
-- Invalid directive characters are ignored
-- Unclosed directives continue until the next valid directive
-- Color codes not defined in glyphs.h may result in default color
-- Font sizes outside 1-9 range are clamped to valid values
-
-## Migration Guide
-
-When upgrading from standard printf-style formatting:
-1. Replace `%` with `»` and `«` markers
-2. Convert format specifiers to directive codes
-3. Update color definitions in glyphs.h
-4. Test true break functionality with your text layout requirements
+- Invalid directive characters break the directive
+- Unclosed directives will continue until it encounter an invalid directive
