@@ -14,7 +14,7 @@ Directives are enclosed between `»` (start marker) and `«` (end marker). The g
 "»directive« Hi !"
 ```
 
-*Example:*
+**Example:**
 ```c
 "»3u«Hello »h«world, »y«My »t«name »s1«is cub3d»4« this »b«is my glyph »a«f»b«e»c«a»d«t«e»u«f«r»g«e»h«! Amazing »9v«☻"
 ```
@@ -65,13 +65,34 @@ Lowercase letters from `a` to `z` represent predefined colors defined in `glyphs
 
 **Syntax:** `»[a-z]«`
 
-| Code | Color | Usage |
-|------|-------|-------|
-| `»a«` | <span style="color: white; background: black; padding: 2px 8px;">WHITE</span> | `»a«White text` |
-| `»c«` | <span style="color: red; padding: 2px 8px;">RED</span> | `»c«Red text` |
-| `»b«` | <span style="color: blue; padding: 2px 8px;">BLUE</span> | `»b«Blue text` |
-| `»h«` | <span style="color: gray; padding: 2px 8px;">GRAY</span> | `»h«Gray text` |
-| `»y«` | <span style="color: yellow; background: black; padding: 2px 8px;">YELLOW</span> | `»y«Yellow text` |
+Code | Couleur | Exemple d’usage
+-- | -- | --
+a | $${\color{black}BLACK}$$ | »a«Texte noir
+b | $${\color{white}WHITE}$$ | »b«Texte blanc
+c | $${\color{red}RED}$$ | »c«Texte rouge
+d | $${\color{green}GREEN}$$ | »d«Texte vert
+e | $${\color{blue}BLUE}$$ | »e«Texte bleu
+f | $${\color{yellow}YELLOW}$$| »f«Texte jaune
+g | $${\color{cyan}CYAN}$$ | »g«Texte cyan
+h | $${\color{magenta}MAGENTA}$$ | »h«Texte magenta
+i | $${\color{orange}ORANGE}$$ | »i«Texte orange
+j | $${\color{purple}PURPLE}$$ | »j«Texte violet
+k | $${\color{pink}PINK}$$ | »k«Texte rose
+l | $${\color{brown}BROWN}$$ | »l«Texte marron
+m | $${\color{gray}GRAY}$$ | »m«Texte gris
+n | $${\color{lightgray}LIGHT GRAY}$$ | »n«Texte gris clair
+o | $${\color{darkgray}DARK GRAY}$$ | »o«Texte gris foncé
+p | $${\color{navy}NAVY}$$ | »p«Texte marine
+q | $${\color{olive}OLIVE}$$ | »q«Texte olive
+r | $${\color{lime}LIME}$$ | »r«Texte lime
+s | $${\color{teal}TEAL}$$ | »s«Texte bleu-vert
+t | $${\color{aqua}AQUA}$$ | »t«Texte aqua
+u | $${\color{maroon}MAROON}$$ | »u«Texte bordeaux
+v | $${\color{silver}SILVER}$$ | »v«Texte argenté
+w | $${\color{gold}GOLD}$$ | »w«Texte doré
+x | $${\color{coral}CORAL}$$ | »x«Texte corail
+y | $${\color{salmon}SALMON}$$ | »y«Texte saumon
+z | $${\color{chocolate}CHOCOLATE}$$ | »z«Texte chocolat
 
 **Usage Examples:**
 - `»a«TE»j«XT`
